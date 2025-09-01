@@ -1,0 +1,33 @@
+# Smart Home Energy Backend
+A Django REST Framework (DRF) backend for monitoring and querying smart home energy usage.
+It supports **natural language queries** like:
+- "How much energy did my fridge use yesterday?"
+- "How much energy did my ac yesterday?"
+- "Show me the usage of the AC today?
+- "Show me the usage of the TV today?
+- "Top consuming devices today"
+- "Which of my devices are using the most power?"
+- "Top consuming devices last week"
+---
+## :rocket: Features
+- Manage **devices** and their telemetry (energy usage).
+- Ask **dynamic questions** in natural language (NLP-based).
+- Query by **date ranges** (`?start=` & `?end=` in ISO format).
+- Provides **Swagger UI** documentation for testing APIs.
+- Built with **Django + Django REST Framework**.
+- Supports **PostgreSQL** (or any relational DB).
+---
+## :package: Installation
+### 1. Clone the repository
+```bash
+cd smart-home-energy
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py runserver
+### Run with Docker
+docker-compose up --build
+docker exec -it smart-home-energy-backend sh
+python manage.py generate_telemetry --username admin
